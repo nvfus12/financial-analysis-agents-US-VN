@@ -31,7 +31,13 @@ def synthesis_node(state: AgentState) -> Dict[str, Any]:
     # Get current price
     tech_signals = state.get("technical_signals", {})
     curr_price = tech_signals.get("current_price", 0.0)
-    price_str = f"{curr_price:,.2f} VND" if curr_price > 0 else "Not Available"
+    market = state.get("market", "vn").lower()
+    curr_label = "VND" if market == "vn" else "USD"
+    price_str = f"{curr_price:,.2f} {curr_label}" if curr_price > 0 else "Not Available"
+    
+    # Get current date string
+    from datetime import datetime
+    current_date_str = datetime.now().strftime("%B %d, %Y")
 
     # 2. Call Gemini 1.5 Pro for Synthesis (Deep Reasoning)
     try:
@@ -41,6 +47,7 @@ def synthesis_node(state: AgentState) -> Dict[str, Any]:
         prompt = SYNTHESIS_PROMPT_TEMPLATE.format(
             ticker=ticker,
             current_price=price_str,
+            current_date=current_date_str,
             fundamental_insights=fund_insights,
             technical_insights=tech_insights,
             sentiment_insights=sent_insights

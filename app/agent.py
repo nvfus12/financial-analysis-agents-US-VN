@@ -108,10 +108,17 @@ def get_historical_prices(ticker: str, days: int = 365, market: str = "vn") -> p
         return pd.DataFrame(columns=["open", "high", "low", "close", "volume"])
         
     # Reconstruct DataFrame from cache
-    df = pd.DataFrame(prices)
-    if not df.empty:
-        df["time"] = pd.to_datetime(df["time"])
-        df.set_index("time", inplace=True)
+    if isinstance(prices, dict):
+        df = pd.DataFrame.from_dict(prices, orient="index")
+        df.index.name = "time"
+        df.index = pd.to_datetime(df.index)
+        df.sort_index(inplace=True)
+    else:
+        df = pd.DataFrame(prices)
+        if not df.empty and "time" in df.columns:
+            df["time"] = pd.to_datetime(df["time"])
+            df.set_index("time", inplace=True)
+            df.sort_index(inplace=True)
     return df
 
 def get_news_sentiment(ticker: str, limit: int = 10, market: str = "vn") -> List[Dict[str, Any]]:

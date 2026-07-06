@@ -212,8 +212,8 @@ TRANSLATIONS = {
         "pdf_help": "Yêu cầu cho chế độ RAG phân tích cơ bản.",
         "run_btn": "🚀 Chạy Phân tích Multi-Agent",
         "tab_synthesis": "📋 Báo cáo Tổng hợp (CIO)",
-        "tab_technical": "🕵️ Phân tích Kỹ thuật",
-        "tab_fundamental": "🔍 Phân tích Cơ bản",
+        "tab_analysts": "🕵️ Chi tiết Chuyên gia",
+        "tab_charts": "📈 Biểu đồ Kỹ thuật",
         "tab_sentiment": "📰 Cảm xúc Thị trường",
         "tab_logs": "⚙️ Nhật ký thực thi",
         "trace_header": "🔍 Nhật ký thực thi Agent",
@@ -257,8 +257,8 @@ TRANSLATIONS = {
         "pdf_help": "Required for PDF RAG semantic analysis under fundamental mode.",
         "run_btn": "🚀 Run Multi-Agent Analysis",
         "tab_synthesis": "📋 CIO Synthesis Memo",
-        "tab_technical": "🕵️ Specialist Deep-Dives",
-        "tab_fundamental": "🔍 Fundamental Analyst",
+        "tab_analysts": "🕵️ Specialist Deep-Dives",
+        "tab_charts": "📈 Interactive Charts",
         "tab_sentiment": "📰 Market Sentiment",
         "tab_logs": "⚙️ Agent Execution Log",
         "trace_header": "🔍 Agent Conversation Trace Logs",
@@ -598,8 +598,8 @@ if st.session_state.current_report:
     # 2. Main Dashboard Tabs
     tab_report, tab_analysts, tab_charts, tab_logs = st.tabs([
         t("tab_synthesis"),
-        t("tab_technical"),
-        t("tab_fundamental"),
+        t("tab_analysts"),
+        t("tab_charts"),
         t("tab_logs")
     ])
     
@@ -625,11 +625,17 @@ if st.session_state.current_report:
         cached_prices = get_cached_stock_data(st.session_state.current_ticker, "prices")
         if cached_prices:
             # Reconstruct pandas DataFrame
-            price_df = pd.DataFrame(cached_prices)
-            if not price_df.empty and "time" in price_df.columns:
-                price_df["time"] = pd.to_datetime(price_df["time"])
-                price_df.set_index("time", inplace=True)
+            if isinstance(cached_prices, dict):
+                price_df = pd.DataFrame.from_dict(cached_prices, orient="index")
+                price_df.index.name = "time"
+                price_df.index = pd.to_datetime(price_df.index)
                 price_df.sort_index(inplace=True)
+            else:
+                price_df = pd.DataFrame(cached_prices)
+                if not price_df.empty and "time" in price_df.columns:
+                    price_df["time"] = pd.to_datetime(price_df["time"])
+                    price_df.set_index("time", inplace=True)
+                    price_df.sort_index(inplace=True)
             
             # Generate and draw chart
             plotly_fig = create_financial_chart(price_df)

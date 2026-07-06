@@ -89,6 +89,7 @@ You are the Chief Investment Officer (CIO). Your role is to synthesize the repor
 SYNTHESIS_PROMPT_TEMPLATE = """
 Stock Ticker: {ticker}
 Current Market Price: {current_price}
+Analysis Date: {current_date}
 
 --- FUNDAMENTAL ANALYSIS INSIGHTS ---
 {fundamental_insights}
@@ -107,6 +108,6 @@ As Chief Investment Officer, perform a final synthesis:
 
 Compile this into a beautiful Markdown report. The report must contain:
 - A prominent title: "INVESTMENT ANALYSIS REPORT: {ticker}"
-- A metadata card (Date, Price, Mode, Recommendation)
+- A metadata card (Date, Price, Mode, Recommendation) - Make sure the Date matches the Analysis Date: {current_date}, and the Recommendation matches your final investment decision (BUY, SELL, or HOLD) exactly.
 - Sections for: Executive Summary, Fundamental Analysis, Technical Analysis, Sentiment Analysis, and Final Recommendation & Risks.
 """
