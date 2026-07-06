@@ -1,0 +1,15 @@
+# Google Cloud Agent Runtime Manifest
+manifestVersion: v1
+metadata:
+  name: financial-analyst-agent
+  version: 0.1.0
+  description: "A production-grade hierarchical multi-agent financial research & stock analysis system built using Google ADK."
+spec:
+  runtime: python311
+  entrypoint: app:app
+  environment:
+    - name: LOG_LEVEL
+      value: INFO
+  resources:
+    cpu: 1
+    memory: 2Gi
