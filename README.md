@@ -68,6 +68,7 @@ To avoid redundant web scraping and API costs, local SQLite cache repository tab
 
 ## 📂 Project Structure
 
+```text
 ├── .agents/                 # Behavioral guidelines and coding rules
 ├── data/                    # SQLite databases (gitignored) and PDF uploads
 ├── app/                     # Core Agent Development Kit (ADK) structure
